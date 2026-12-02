@@ -1,6 +1,6 @@
-# Rouge Tanks Game
+# Rouge battle-bots Game
 
-A Unity 2D roguelite tank game.
+A Unity 2D top-down roguelite shooting duel game.
 
 ## Requirements
 
