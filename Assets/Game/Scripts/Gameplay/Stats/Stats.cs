@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class Stats : MonoBehaviour
 {
-    //health stuff
+    //Health stuff
     [SerializeField] private int maxHitpoints;
     [SerializeField] private int currentHitpoints;
     [SerializeField] private int hitPointRegenerationRate;
 
-    //immunity stuff
+    //Immunity stuff
     [SerializeField] private bool hasPhysicalImmunity;
     [SerializeField] private bool hasFireImmunity;
     [SerializeField] private bool hasMagicImmunity;
@@ -16,7 +16,7 @@ public class Stats : MonoBehaviour
     [SerializeField] private bool hasErosionImmunity;
 
 
-    //resistance stuff
+    //Resistance stuff
     [SerializeField] private int physicalResistance;
     [SerializeField] private int fireResistance;
     [SerializeField] private int magicResistance;
@@ -25,11 +25,11 @@ public class Stats : MonoBehaviour
     [SerializeField] private int erosionResistance;
 
 
-    //critical damage stuff
+    //Critical Damage stuff
     [SerializeField] private int criticalDamageMultiplier;
     [SerializeField] private int criticalDamageChance;
 
-    //damage stuff
+    //Damage stuff
     [SerializeField] private int physicalDamage;
     [SerializeField] private int fireDamage;
     [SerializeField] private int magicDamage;
@@ -37,7 +37,7 @@ public class Stats : MonoBehaviour
     [SerializeField] private int electricityDamage;
     [SerializeField] private int erosionDamage;
 
-    //amplifier stuff
+    //Damage Amplifier stuff
     [SerializeField] private int physicalAmplifier;
     [SerializeField] private int magicalAmplifier;
     [SerializeField] private int fireAmplifier;
@@ -45,21 +45,19 @@ public class Stats : MonoBehaviour
     [SerializeField] private int electricityAmplifier;
     [SerializeField] private int erosionAmplifier;
 
-
-    //shooting stuff
+    //Shooting stuff
     [SerializeField] private int attackSpeed;
     [SerializeField] private int reloadSpeed;
 
-    //projectile stuff
+    //Projectile stuff
     [SerializeField] private int projectileSpeed;
     [SerializeField] private int maxProjectileSize;
     [SerializeField] private int currentProjectileSize;
 
-    //movement stuff
+    //Movement stuff
     [SerializeField] private int movementSpeed;
 
-    //mana stuff
-
+    //Mana stuff
     [SerializeField] private int maxMana;
     [SerializeField] private int currentMana;
     [SerializeField] private int manaRegenerationRate;
