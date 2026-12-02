@@ -1,6 +1,6 @@
 # Rouge Tanks Game
 
-A Unity 2D roguelike tank game.
+A Unity 2D roguelite tank game.
 
 ## Requirements
 
@@ -26,19 +26,29 @@ A Unity 2D roguelike tank game.
 
 5. If Unity asks to enable the new Input System, choose **Yes** and let the editor restart. This project uses the Unity Input System.
 
-6. Open `Assets/Game/Scenes/MainMenu.unity` from the Project window.
+## Scene Setup
 
-7. Press **Play** to run the game in the editor.
+All scenes in `Assets/Game/Scenes` are required.
+
+For playtesting, load only these two scenes:
+
+1. Open `Assets/Game/Scenes/MainMenu.unity`.
+2. Open `Assets/Game/Scenes/Wrapper.unity` additively so the game managers stay loaded.
+3. In the Hierarchy, right-click the `MainMenu` scene and select **Set Active Scene**.
+4. Press **Play** to run the game in the editor.
+
+> The `Wrapper` scene must remain loaded; it contains the persistent `MainManager`.
 
 ## Building the Game
 
 1. Open **File > Build Profiles** (or **Build Settings**).
-2. Add the required scenes, starting with `Assets/Game/Scenes/MainMenu.unity`.
-3. Select your target platform and click **Build**.
+2. Add all scenes from `Assets/Game/Scenes`; all are required.
+3. Keep `MainMenu` as the first scene.
+4. Select your target platform and click **Build**.
 
 ## Troubleshooting
 
 - **Unity version mismatch:** Install exactly Unity **6000.4.0f1**; using another version may trigger an upgrade prompt.
 - **Missing packages:** Open **Window > Package Manager** and allow Unity to resolve packages from `Packages/manifest.json`.
 - **Input errors:** Confirm the project uses the new Input System via **Edit > Project Settings > Player > Active Input Handling**.
-- **Scene missing from build:** Add it manually under **File > Build Profiles**.
+- **Scene missing from build:** Add every scene from `Assets/Game/Scenes` under **File > Build Profiles**.
