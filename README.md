@@ -1,6 +1,6 @@
 # Rouge Tanks Game
 
-A Unity 2D roguelike tank game.
+A Unity 2D roguelite tank game.
 
 ## Requirements
 
