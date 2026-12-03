@@ -48,20 +48,33 @@ public class Stats : MonoBehaviour
     //Shooting stuff
     [SerializeField] private int attackSpeed;
     [SerializeField] private int reloadSpeed;
+    [SerializeField] private int randomInaccuracy; //degrees
 
     //Projectile stuff
     [SerializeField] private int projectileSpeed;
     [SerializeField] private int maxProjectileSize;
     [SerializeField] private int currentProjectileSize;
+    [SerializeField] private int projectileCount;
+    [SerializeField] private int timeBetweenProjectiles;
+    [SerializeField] private int pierceDepth;
+
 
     //Movement stuff
     [SerializeField] private int movementSpeed;
+    [SerializeField] private int selfKnockback;
+    [SerializeField] private int totalKnockbackResistance;
+
 
     //Mana stuff
     [SerializeField] private int maxMana;
     [SerializeField] private int currentMana;
     [SerializeField] private int manaRegenerationRate;
 
+    //Camera stuff
+    [SerializeField] private int cameraZoom;
+    //summons/creation stuff
+    [SerializeField] private int summonDuration;
+    [SerializeField] private int maxSummons;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

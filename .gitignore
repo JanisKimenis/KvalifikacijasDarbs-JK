@@ -12,6 +12,14 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
+# SonarQube / SonarScanner
+/.sonarqube/
+.sonarlint/
+
+# Unity code coverage output
+/[Cc]ode[Cc]overage/
+/TestResults/
+
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data
 /[Mm]emoryCaptures/
