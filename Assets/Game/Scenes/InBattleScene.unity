@@ -183,8 +183,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 1151097843434385416, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 100675402558797010, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
     - {fileID: 5685473549277641946, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
@@ -423,11 +422,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 242534516}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9387dcd9c87af824facbd6ddc12123f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c9e4ecfe01635c43948c325ffeb5caa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::assignController
-  isPlayerControlled: 1
-  aiDifficulty: 1
+  m_EditorClassIdentifier: Assembly-CSharp::EntityIdentity
+  entityId: 0
+  ownerEntityId: -1
+  teamId: 0
+  isBot: 0
+  steamId: 0
 --- !u!1001 &493577352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -486,10 +488,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4306841605026470500, guid: 20a876aa27b67034392c0c2a00740485, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2051680309}
+      addedObject: {fileID: 2051680308}
     - targetCorrespondingSourceObject: {fileID: 4306841605026470500, guid: 20a876aa27b67034392c0c2a00740485, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2051680308}
+      addedObject: {fileID: 2051680311}
   m_SourcePrefab: {fileID: 100100000, guid: 20a876aa27b67034392c0c2a00740485, type: 3}
 --- !u!1 &1487556074
 GameObject:
@@ -684,7 +686,7 @@ MonoBehaviour:
   cameraZoom: 0
   summonDuration: 0
   maxSummons: 0
---- !u!114 &2051680309
+--- !u!114 &2051680311
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -693,11 +695,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2051680307}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9387dcd9c87af824facbd6ddc12123f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 9c9e4ecfe01635c43948c325ffeb5caa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::assignController
-  isPlayerControlled: 0
-  aiDifficulty: 0
+  m_EditorClassIdentifier: Assembly-CSharp::EntityIdentity
+  entityId: 0
+  ownerEntityId: -1
+  teamId: 0
+  isBot: 0
+  steamId: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
