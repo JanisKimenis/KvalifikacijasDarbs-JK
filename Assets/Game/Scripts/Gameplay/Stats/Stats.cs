@@ -5,6 +5,7 @@ public class Stats : MonoBehaviour
     //Health stuff
     [Header("Health Stats")]
     [SerializeField] private int maxHitpoints;
+    [SerializeField] private int matchMaxHitpoints;
     [SerializeField] private int currentHitpoints;
     [SerializeField] private int hitPointRegenerationRate;
 
@@ -26,7 +27,8 @@ public class Stats : MonoBehaviour
     [SerializeField] private int waterResistance;
     [SerializeField] private int electricityResistance;
     [SerializeField] private int erosionResistance;
-
+    [SerializeField] private int pierceResistance; //procentual meant for piercing projectiles, to ressist pierce depth.
+    [SerializeField] private int totalKnockbackResistance;
 
     //Critical Damage stuff
     [Header("Critical Damage")]
@@ -41,6 +43,7 @@ public class Stats : MonoBehaviour
     [SerializeField] private int waterDamage;
     [SerializeField] private int electricityDamage;
     [SerializeField] private int erosionDamage;
+    [SerializeField] private int trueDamage;
 
     //Damage Amplifier stuff
     [Header("Damage Amplifiers")]
@@ -50,6 +53,7 @@ public class Stats : MonoBehaviour
     [SerializeField] private int waterAmplifier;
     [SerializeField] private int electricityAmplifier;
     [SerializeField] private int erosionAmplifier;
+    [SerializeField] private int trueDamageAmplifier;
 
     //Shooting stuff
     [Header("Shooting Stats")]
@@ -71,12 +75,13 @@ public class Stats : MonoBehaviour
     [Header("Movement Stats")]
     [SerializeField] private int movementSpeed;
     [SerializeField] private int selfKnockback;
-    [SerializeField] private int totalKnockbackResistance;
+    
 
 
     //Mana stuff
     [Header("Mana Stats")]
     [SerializeField] private int maxMana;
+    [SerializeField] private int matchMaxMana;
     [SerializeField] private int currentMana;
     [SerializeField] private int manaRegenerationRate;
 
@@ -86,20 +91,73 @@ public class Stats : MonoBehaviour
 
     //summons/creation stuff
     [Header("Summon Stats")]
+    [SerializeField] private bool isSummon;
     [SerializeField] private int summonDuration;
     [SerializeField] private int maxSummons;
+    
 
+    //Currency stuff
+    [Header("Currency Stats")]
+    [SerializeField] private int gold;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("Scale Stats")]
+    [SerializeField] private float scale;
 
-   
-
-    void Update()
-    {
-        
-    }
+    //public getters for all the stats
+    public int MaxHitpoints => maxHitpoints;
+    public int MatchMaxHitpoints => matchMaxHitpoints;
+    public int CurrentHitpoints => currentHitpoints;
+    public int HitPointRegenerationRate => hitPointRegenerationRate;
+    public bool HasPhysicalImmunity => hasPhysicalImmunity;
+    public bool HasFireImmunity => hasFireImmunity;
+    public bool HasMagicImmunity => hasMagicImmunity;
+    public bool HasWaterImmunity => hasWaterImmunity;
+    public bool HasElectricityImmunity => hasElectricityImmunity;
+    public bool HasErosionImmunity => hasErosionImmunity;
+    public int PhysicalResistance => physicalResistance;
+    public int FireResistance => fireResistance;
+    public int MagicResistance => magicResistance;
+    public int WaterResistance => waterResistance;
+    public int ElectricityResistance => electricityResistance;
+    public int ErosionResistance => erosionResistance;
+    public int PierceResistance => pierceResistance;
+    public int CriticalDamageMultiplier => criticalDamageMultiplier;
+    public int CriticalDamageChance => criticalDamageChance;
+    public int PhysicalDamage => physicalDamage;
+    public int FireDamage => fireDamage;
+    public int MagicDamage => magicDamage;
+    public int WaterDamage => waterDamage;
+    public int ElectricityDamage => electricityDamage;
+    public int ErosionDamage => erosionDamage;
+    public int TrueDamage => trueDamage;
+    public int PhysicalAmplifier => physicalAmplifier;
+    public int MagicalAmplifier => magicalAmplifier;
+    public int FireAmplifier => fireAmplifier;
+    public int WaterAmplifier => waterAmplifier;
+    public int ElectricityAmplifier => electricityAmplifier;
+    public int ErosionAmplifier => erosionAmplifier;
+    public int TrueDamageAmplifier => trueDamageAmplifier;
+    public int AttackSpeed => attackSpeed;
+    public int ReloadSpeed => reloadSpeed;
+    public int RandomInaccuracy => randomInaccuracy;
+    public int ProjectileSpeed => projectileSpeed;
+    public int MaxProjectileSize => maxProjectileSize;
+    public int CurrentProjectileSize => currentProjectileSize;
+    public int ProjectileCount => projectileCount;
+    public int TimeBetweenProjectiles => timeBetweenProjectiles;
+    public int PierceDepth => pierceDepth;
+    public int PierceAngle => pierceAngle;
+    public int MovementSpeed => movementSpeed;
+    public int TotalKnockbackResistance => totalKnockbackResistance;
+    public int SelfKnockback => selfKnockback;
+    public int MaxMana => maxMana;
+    public int MatchMaxMana => matchMaxMana;
+    public int CurrentMana => currentMana;
+    public int ManaRegenerationRate => manaRegenerationRate;
+    public int CameraZoom => cameraZoom;
+    public bool IsSummon => isSummon;
+    public int SummonDuration => summonDuration;
+    public int MaxSummons => maxSummons;
+    public int Gold => gold;
+    public float Scale => scale;
 }
