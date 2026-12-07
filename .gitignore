@@ -12,9 +12,6 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
-# SonarQube / SonarScanner
-/.sonarqube/
-.sonarlint/
 
 # Unity code coverage output
 /[Cc]ode[Cc]overage/
@@ -71,6 +68,7 @@ sysinfo.txt
 *.unitypackage
 *.unitypackage.meta
 *.app
+.vscode/
 
 # Crashlytics generated file
 crashlytics-build.properties

@@ -23,6 +23,20 @@ public class StatsCalculations : MonoBehaviour
     {
         return (resistance / (100f + resistance)) * 100f;
     }
+    // 0 = fully stopped, approaches 1 (never reaches it) as penetration far exceeds resistance
+    public static float PenetrationPct(float penetration, float resistance)
+    {
+        if (penetration <= 0f || penetration <= resistance)
+            return 0f;
+
+        return (penetration - resistance) / penetration;
+    }
+
+// the leftover force that goes through, in the same units as penetration
+    public static float PassThroughForce(float penetration, float resistance)
+    {
+        return Mathf.Max(0f, penetration - resistance);
+    }
 
     public float attackSpeedPerSecond => GetAttackSpeedInShotsPerSecond();
     public float fireResistancePct => GetReductionPct(fireResistance);
