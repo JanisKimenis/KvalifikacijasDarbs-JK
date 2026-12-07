@@ -274,7 +274,6 @@ MonoBehaviour:
   electricityResistance: 0
   erosionResistance: 0
   pierceResistance: 0
-  totalKnockbackResistance: 0
   criticalDamageMultiplier: 0
   criticalDamageChance: 0
   physicalDamage: 0
@@ -313,6 +312,7 @@ MonoBehaviour:
   maxSummons: 0
   gold: 0
   scale: 1
+  mass: 0
 --- !u!1 &242534518 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 435644961363920178, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
@@ -485,7 +485,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 100
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -759,7 +759,7 @@ MonoBehaviour:
   hitCooldown: 0.05
   allowPhaseThrough: 1
   rb: {fileID: 945995527}
-  velocitySpeed: 5
+  velocitySpeed: 13
   launchDirection: {x: 0, y: 1}
   useTransformRightAsDirection: 0
   launchOnStart: 1
@@ -958,7 +958,6 @@ MonoBehaviour:
   electricityResistance: 0
   erosionResistance: 0
   pierceResistance: 0
-  totalKnockbackResistance: 0
   criticalDamageMultiplier: 0
   criticalDamageChance: 0
   physicalDamage: 0
@@ -997,6 +996,7 @@ MonoBehaviour:
   maxSummons: 0
   gold: 0
   scale: 1
+  mass: 0
 --- !u!114 &2051680311
 MonoBehaviour:
   m_ObjectHideFlags: 0

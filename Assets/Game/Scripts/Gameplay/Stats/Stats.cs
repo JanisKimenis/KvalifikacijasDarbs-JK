@@ -57,8 +57,8 @@ public class Stats : MonoBehaviour
 
     //Shooting stuff
     [Header("Shooting Stats")]
-    [SerializeField] private int attackSpeed;
-    [SerializeField] private int reloadSpeed;
+    [SerializeField] private float attackSpeed; //shots per second x 4
+    [SerializeField] private float reloadSpeed; //seconds 
     [SerializeField] private int randomInaccuracy; //degrees
 
     //Projectile stuff
@@ -104,7 +104,6 @@ public class Stats : MonoBehaviour
     [SerializeField] private float scale;
     [SerializeField] private int mass; // also known as totalKnockbackResistance, baseline of 10 in unity units, here 1. Should reduce movement speed procentualy somehow. increases if scale increases
 
-    
 
     //public getters/setters for all the stats
     public int MaxHitpoints
@@ -273,12 +272,12 @@ public class Stats : MonoBehaviour
         get => trueDamageAmplifier;
         set => trueDamageAmplifier = value;
     }
-    public int AttackSpeed
+    public float AttackSpeed
     {
         get => attackSpeed;
         set => attackSpeed = Mathf.Max(0, value);
     }
-    public int ReloadSpeed
+    public float ReloadSpeed
     {
         get => reloadSpeed;
         set => reloadSpeed = Mathf.Max(0, value);
