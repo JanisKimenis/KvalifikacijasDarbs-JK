@@ -485,7 +485,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -707,7 +707,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.058393955, y: -2.7889585, z: 0}
-  m_LocalScale: {x: 0.2, y: 1, z: 1}
+  m_LocalScale: {x: 0.1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -755,9 +755,11 @@ MonoBehaviour:
   maxHealthLossPerPiece: 1
   mergeRadiusLocal: 0.15
   maxNormalAngleDegrees: 35
+  referenceSpeed: 12
+  hitCooldown: 0.05
   allowPhaseThrough: 1
   rb: {fileID: 945995527}
-  velocitySpeed: 3
+  velocitySpeed: 5
   launchDirection: {x: 0, y: 1}
   useTransformRightAsDirection: 0
   launchOnStart: 1
@@ -981,7 +983,7 @@ MonoBehaviour:
   currentProjectileSize: 0
   projectileCount: 0
   timeBetweenProjectiles: 0
-  pierceDepth: 5
+  pierceDepth: 50
   pierceAngle: 0
   movementSpeed: 0
   selfKnockback: 0

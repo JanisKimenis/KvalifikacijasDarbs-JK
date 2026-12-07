@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Stats : MonoBehaviour
@@ -28,8 +29,7 @@ public class Stats : MonoBehaviour
     [SerializeField] private int electricityResistance;
     [SerializeField] private int erosionResistance;
     [SerializeField] private int pierceResistance; //procentual meant for piercing projectiles, to ressist pierce depth.
-    [SerializeField] private int totalKnockbackResistance;
-
+    
     //Critical Damage stuff
     [Header("Critical Damage")]
     [SerializeField] private int criticalDamageMultiplier;
@@ -67,14 +67,14 @@ public class Stats : MonoBehaviour
     [SerializeField] private int maxProjectileSize;
     [SerializeField] private int currentProjectileSize;
     [SerializeField] private int projectileCount;
-    [SerializeField] private int timeBetweenProjectiles;
+    [SerializeField] private float timeBetweenProjectiles;
     [SerializeField] private int pierceDepth; //Unity measurement units x 16 or smth (and to get true pierce depth in unity, divide by 16)
     [SerializeField] private int pierceAngle; //degrees that the projectile will pierce in to a surface.
 
     //Movement stuff
     [Header("Movement Stats")]
-    [SerializeField] private int movementSpeed;
-    [SerializeField] private int selfKnockback;
+    [SerializeField] private int movementSpeed; 
+    [SerializeField] private int selfKnockback; //increases if projectile speed or size increases, should gradually decrease with concecutive shots.
     
 
 
@@ -87,7 +87,7 @@ public class Stats : MonoBehaviour
 
     //Camera stuff
     [Header("Camera Stats")]
-    [SerializeField] private int cameraZoom;
+    [SerializeField] private int cameraZoom; //increases if scale increases.
 
     //summons/creation stuff
     [Header("Summon Stats")]
@@ -100,64 +100,288 @@ public class Stats : MonoBehaviour
     [Header("Currency Stats")]
     [SerializeField] private int gold;
 
-    [Header("Scale Stats")]
+    [Header("Miscellaneous Stats")]
     [SerializeField] private float scale;
+    [SerializeField] private int mass; // also known as totalKnockbackResistance, baseline of 10 in unity units, here 1. Should reduce movement speed procentualy somehow. increases if scale increases
 
-    //public getters for all the stats
-    public int MaxHitpoints => maxHitpoints;
-    public int MatchMaxHitpoints => matchMaxHitpoints;
-    public int CurrentHitpoints => currentHitpoints;
-    public int HitPointRegenerationRate => hitPointRegenerationRate;
-    public bool HasPhysicalImmunity => hasPhysicalImmunity;
-    public bool HasFireImmunity => hasFireImmunity;
-    public bool HasMagicImmunity => hasMagicImmunity;
-    public bool HasWaterImmunity => hasWaterImmunity;
-    public bool HasElectricityImmunity => hasElectricityImmunity;
-    public bool HasErosionImmunity => hasErosionImmunity;
-    public int PhysicalResistance => physicalResistance;
-    public int FireResistance => fireResistance;
-    public int MagicResistance => magicResistance;
-    public int WaterResistance => waterResistance;
-    public int ElectricityResistance => electricityResistance;
-    public int ErosionResistance => erosionResistance;
-    public int PierceResistance => pierceResistance;
-    public int CriticalDamageMultiplier => criticalDamageMultiplier;
-    public int CriticalDamageChance => criticalDamageChance;
-    public int PhysicalDamage => physicalDamage;
-    public int FireDamage => fireDamage;
-    public int MagicDamage => magicDamage;
-    public int WaterDamage => waterDamage;
-    public int ElectricityDamage => electricityDamage;
-    public int ErosionDamage => erosionDamage;
-    public int TrueDamage => trueDamage;
-    public int PhysicalAmplifier => physicalAmplifier;
-    public int MagicalAmplifier => magicalAmplifier;
-    public int FireAmplifier => fireAmplifier;
-    public int WaterAmplifier => waterAmplifier;
-    public int ElectricityAmplifier => electricityAmplifier;
-    public int ErosionAmplifier => erosionAmplifier;
-    public int TrueDamageAmplifier => trueDamageAmplifier;
-    public int AttackSpeed => attackSpeed;
-    public int ReloadSpeed => reloadSpeed;
-    public int RandomInaccuracy => randomInaccuracy;
-    public int ProjectileSpeed => projectileSpeed;
-    public int MaxProjectileSize => maxProjectileSize;
-    public int CurrentProjectileSize => currentProjectileSize;
-    public int ProjectileCount => projectileCount;
-    public int TimeBetweenProjectiles => timeBetweenProjectiles;
-    public int PierceDepth => pierceDepth;
-    public int PierceAngle => pierceAngle;
-    public int MovementSpeed => movementSpeed;
-    public int TotalKnockbackResistance => totalKnockbackResistance;
-    public int SelfKnockback => selfKnockback;
-    public int MaxMana => maxMana;
-    public int MatchMaxMana => matchMaxMana;
-    public int CurrentMana => currentMana;
-    public int ManaRegenerationRate => manaRegenerationRate;
-    public int CameraZoom => cameraZoom;
+    
+
+    //public getters/setters for all the stats
+    public int MaxHitpoints
+    {
+        get => maxHitpoints;
+        set => maxHitpoints = Mathf.Max(0, value);
+    }
+    public int MatchMaxHitpoints
+    {
+        get => matchMaxHitpoints;
+        set => matchMaxHitpoints = Mathf.Max(0, value);
+    }
+
+    public int CurrentHitpoints
+    {
+        get => currentHitpoints;
+        set => currentHitpoints = Mathf.Clamp(value, -1, maxHitpoints);
+    }
+    public int HitPointRegenerationRate
+    {
+        get => hitPointRegenerationRate;
+        set => hitPointRegenerationRate = value;
+    }
+    public bool HasPhysicalImmunity
+    {
+        get => hasPhysicalImmunity;
+        set => hasPhysicalImmunity = value;
+    }
+    public bool HasFireImmunity
+    {
+        get => hasFireImmunity;
+        set => hasFireImmunity = value;
+    }
+    public bool HasMagicImmunity
+    {
+        get => hasMagicImmunity;
+        set => hasMagicImmunity = value;
+    }
+    public bool HasWaterImmunity
+    {
+        get => hasWaterImmunity;
+        set => hasWaterImmunity = value;
+    }
+    public bool HasElectricityImmunity
+    {
+        get => hasElectricityImmunity;
+        set => hasElectricityImmunity = value;
+    }
+    public bool HasErosionImmunity
+    {
+        get => hasErosionImmunity;
+        set => hasErosionImmunity = value;
+    }
+    public int PhysicalResistance
+    {
+        get => physicalResistance;
+        set => physicalResistance = value;
+    }
+    public int FireResistance
+    {
+        get => fireResistance;
+        set => fireResistance = value;
+    }
+    public int MagicResistance
+    {
+        get => magicResistance;
+        set => magicResistance = value;
+    }
+    public int WaterResistance
+    {
+        get => waterResistance;
+        set => waterResistance = value;
+    }
+    public int ElectricityResistance
+    {
+        get => electricityResistance;
+        set => electricityResistance = value;
+    }
+    public int ErosionResistance
+    {
+        get => erosionResistance;
+        set => erosionResistance = value;
+    }
+    public int PierceResistance
+    {
+        get => pierceResistance;
+        set => pierceResistance = value;
+    }
+    public int CriticalDamageMultiplier
+    {
+        get => criticalDamageMultiplier;
+        set => criticalDamageMultiplier = value;
+    }
+    public int CriticalDamageChance
+    {
+        get => criticalDamageChance;
+        set => criticalDamageChance = Mathf.Max(0, value);
+    }
+    public int PhysicalDamage
+    {
+        get => physicalDamage;
+        set => physicalDamage = Mathf.Max(0, value);
+    }
+    public int FireDamage
+    {
+        get => fireDamage;
+        set => fireDamage = Mathf.Max(0, value);
+    }
+    public int MagicDamage
+    {
+        get => magicDamage;
+        set => magicDamage = Mathf.Max(0, value);
+    }
+    public int WaterDamage
+    {
+        get => waterDamage;
+        set => waterDamage = Mathf.Max(0, value);
+    }
+    public int ElectricityDamage
+    {
+        get => electricityDamage;
+        set => electricityDamage = Mathf.Max(0, value);
+    }
+    public int ErosionDamage
+    {
+        get => erosionDamage;
+        set => erosionDamage = Mathf.Max(0, value);
+    }
+    public int TrueDamage
+    {
+        get => trueDamage;
+        set => trueDamage = Mathf.Max(0, value);
+    }
+    public int PhysicalAmplifier
+    {
+        get => physicalAmplifier;
+        set => physicalAmplifier = value;
+    }
+    public int MagicalAmplifier
+    {
+        get => magicalAmplifier;
+        set => magicalAmplifier = value;
+    }
+    public int FireAmplifier
+    {
+        get => fireAmplifier;
+        set => fireAmplifier = value;
+    }
+    public int WaterAmplifier
+    {
+        get => waterAmplifier;
+        set => waterAmplifier = value;
+    }
+    public int ElectricityAmplifier
+    {
+        get => electricityAmplifier;
+        set => electricityAmplifier = value;
+    }
+    public int ErosionAmplifier
+    {
+        get => erosionAmplifier;
+        set => erosionAmplifier = value;
+    }
+    public int TrueDamageAmplifier
+    {
+        get => trueDamageAmplifier;
+        set => trueDamageAmplifier = value;
+    }
+    public int AttackSpeed
+    {
+        get => attackSpeed;
+        set => attackSpeed = Mathf.Max(0, value);
+    }
+    public int ReloadSpeed
+    {
+        get => reloadSpeed;
+        set => reloadSpeed = Mathf.Max(0, value);
+    }
+    public int RandomInaccuracy
+    {
+        get => randomInaccuracy;
+        set => randomInaccuracy = Mathf.Max(0, value);
+    }
+    public int ProjectileSpeed
+    {
+        get => projectileSpeed;
+        set => projectileSpeed = Mathf.Max(0, value);
+    }
+    public int MaxProjectileSize
+    {
+        get => maxProjectileSize;
+        set => maxProjectileSize = Mathf.Max(0, value);
+    }
+    public int CurrentProjectileSize
+    {
+        get => currentProjectileSize;
+        set => currentProjectileSize = Mathf.Max(0, value);
+    }
+    public int ProjectileCount
+    {
+        get => projectileCount;
+        set => projectileCount = Mathf.Max(0, value);
+    }
+    public float TimeBetweenProjectiles
+    {
+        get => timeBetweenProjectiles;
+        set => timeBetweenProjectiles = Mathf.Max(0.005f, value);
+    }
+    public int PierceDepth
+    {
+        get => pierceDepth;
+        set => pierceDepth = Mathf.Max(0, value);
+    }
+    public int PierceAngle
+    {
+        get => pierceAngle;
+        set => pierceAngle = Mathf.Max(0, value);
+    }
+    public int MovementSpeed
+    {
+        get => movementSpeed;
+        set => movementSpeed = Mathf.Max(0, value);
+    }
+    public int SelfKnockback
+    {
+        get => selfKnockback;
+        set => selfKnockback = Mathf.Max(0, value);
+    }
+    public int Mass
+    {
+        get => mass;
+        set => mass = Mathf.Max(0, value);
+    }
+    public int MaxMana
+    {
+        get => maxMana;
+        set => maxMana = Mathf.Max(0, value);
+    }
+    public int MatchMaxMana
+    {
+        get => matchMaxMana;
+        set => matchMaxMana = Mathf.Max(0, value);
+    }
+    public int CurrentMana
+    {
+        get => currentMana;
+        set => currentMana = Mathf.Max(0, value);
+    }
+    public int ManaRegenerationRate
+    {
+        get => manaRegenerationRate;
+        set => manaRegenerationRate = Mathf.Max(0, value);
+    }
+    public int CameraZoom
+    {
+        get => cameraZoom;
+        set => cameraZoom = Mathf.Max(0, value);
+    }
     public bool IsSummon => isSummon;
-    public int SummonDuration => summonDuration;
-    public int MaxSummons => maxSummons;
-    public int Gold => gold;
-    public float Scale => scale;
+    public int SummonDuration
+    {
+        get => summonDuration;
+        set => summonDuration = Mathf.Max(0, value);
+    }
+    public int MaxSummons
+    {
+        get => maxSummons;
+        set => maxSummons = Mathf.Max(0, value);
+    }
+    public int Gold
+    {
+        get => gold;
+        set => gold = value;
+    }
+    public float Scale
+    {
+        get => scale;
+        set => scale = Mathf.Max(0.005f, value);
+    }
 }
