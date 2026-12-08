@@ -1,4 +1,4 @@
-# Dungeons and Diesel: Battle-bots
+# Protocol: Magic Diesel
 
 A Unity 2D top-down roguelite shooting duel game.
 
