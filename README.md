@@ -1,4 +1,4 @@
-# Rouge battle-bots Game
+# Dungeons and Diesel: Battle-bots
 
 A Unity 2D top-down roguelite shooting duel game.
 
