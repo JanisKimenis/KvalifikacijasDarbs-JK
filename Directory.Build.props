@@ -1,5 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <SonarQubeTestProject>false</SonarQubeTestProject>
-  </PropertyGroup>
-</Project>

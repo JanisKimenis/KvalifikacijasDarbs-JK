@@ -1,4 +1,4 @@
-# Rouge battle-bots Game
+# Protocol: Magic Diesel
 
 A Unity 2D top-down roguelite shooting duel game.
 
@@ -52,39 +52,3 @@ For playtesting, load only these two scenes:
 - **Missing packages:** Open **Window > Package Manager** and allow Unity to resolve packages from `Packages/manifest.json`.
 - **Input errors:** Confirm the project uses the new Input System via **Edit > Project Settings > Player > Active Input Handling**.
 - **Scene missing from build:** Add every scene from `Assets/Game/Scenes` under **File > Build Profiles**.
-
-## Code Coverage
-
-The Unity Code Coverage package (`com.unity.testtools.codecoverage`) is included in the project. Starter EditMode tests are in `Assets/Tests/Editor/GameLogicTests.cs`; they cover `GameState` and `UISelectToGameVersusAI`.
-
-Close the Unity Editor before generating coverage from the command line, then run:
-
-```powershell
-.\run-tests-coverage.ps1
-```
-
-This runs the EditMode tests in batch mode with coverage enabled and writes both the raw OpenCover reports and the combined SonarQube report to `CodeCoverage/Report/SonarQube.xml`. It fails if no lines are covered or no SonarQube report is generated. To run PlayMode tests instead, use `.\run-tests-coverage.ps1 -TestPlatform PlayMode`.
-
-To generate coverage from the Unity Editor instead:
-
-1. Open **Window > Analysis > Code Coverage**.
-2. Enable **Code Coverage** and select `Assembly-CSharp` under **Included Assemblies**.
-3. Check **Additional Reports** so `SonarQube.xml` is generated.
-4. Open **Window > General > Test Runner** and run the tests.
-5. Confirm the report under **Code Coverage > Results Location** is regenerated after the test run.
-
-> Running only **Generate Report** without running tests regenerates a report from the previous test session; it does not add coverage. If the XML shows `visitedSequencePoints="0"`, coverage was not enabled while the tests ran.
-
-`run-sonar.ps1` uploads the combined `CodeCoverage/Report/SonarQube.xml`, warns when it has 0 covered lines, and excludes `Assets/Tests/**` from coverage.
-
-## SonarQube Analysis
-
-Do not store the SonarCloud token in the repository. Set it only in your current PowerShell session:
-
-```powershell
-$env:SONAR_TOKEN="YOUR_TOKEN"
-.\run-tests-coverage.ps1
-.\run-sonar.ps1
-```
-
-Run the tests with coverage first so the scanner uploads real coverage; SonarCloud only shows coverage after an analysis that includes a non-empty report. If `SONAR_TOKEN` is not set, the script prompts for it securely. The project key and organization key are already configured in `run-sonar.ps1`.
