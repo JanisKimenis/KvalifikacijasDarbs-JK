@@ -37,72 +37,73 @@ public class Stats : MonoBehaviour
 
     //Damage stuff
     [Header("Damage Stats")]
-    [SerializeField] private int physicalDamage;
-    [SerializeField] private int fireDamage;
-    [SerializeField] private int magicDamage;
-    [SerializeField] private int waterDamage;
-    [SerializeField] private int electricityDamage;
-    [SerializeField] private int erosionDamage;
-    [SerializeField] private int trueDamage;
+    [SerializeField] private float physicalDamage;
+    [SerializeField] private float fireDamage;
+    [SerializeField] private float magicDamage;
+    [SerializeField] private float waterDamage;
+    [SerializeField] private float electricityDamage;
+    [SerializeField] private float erosionDamage;
+    [SerializeField] private float trueDamage;
 
     //Damage Amplifier stuff
     [Header("Damage Amplifiers")]
-    [SerializeField] private int physicalAmplifier;
-    [SerializeField] private int magicalAmplifier;
-    [SerializeField] private int fireAmplifier;
-    [SerializeField] private int waterAmplifier;
-    [SerializeField] private int electricityAmplifier;
-    [SerializeField] private int erosionAmplifier;
-    [SerializeField] private int trueDamageAmplifier;
+    [SerializeField] private float physicalAmplifier;
+    [SerializeField] private float magicalAmplifier;
+    [SerializeField] private float fireAmplifier;
+    [SerializeField] private float waterAmplifier;
+    [SerializeField] private float electricityAmplifier;
+    [SerializeField] private float erosionAmplifier;
+    [SerializeField] private float trueDamageAmplifier;
 
     //Shooting stuff
     [Header("Shooting Stats")]
     [SerializeField] private float attackSpeed; //shots per second x 4
     [SerializeField] private float reloadSpeed; //seconds 
-    [SerializeField] private int randomInaccuracy; //degrees
+    [SerializeField] private float randomInaccuracy; //degrees
 
     //Projectile stuff
     [Header("Projectile Stats")]
-    [SerializeField] private int projectileSpeed;
-    [SerializeField] private int maxProjectileSize;
-    [SerializeField] private int currentProjectileSize;
+    [SerializeField] private float projectileSpeed;
+    [SerializeField] private float maxProjectileSize;
+    [SerializeField] private float currentProjectileSize;
     [SerializeField] private int projectileCount;
     [SerializeField] private float timeBetweenProjectiles;
-    [SerializeField] private int pierceDepth; //Unity measurement units x 16 or smth (and to get true pierce depth in unity, divide by 16)
-    [SerializeField] private int pierceAngle; //degrees that the projectile will pierce in to a surface.
+    [SerializeField] private float pierceDepth; //Unity measurement units x 16 or smth (and to get true pierce depth in unity, divide by 16)
+    [SerializeField] private float pierceAngle; //degrees that the projectile will pierce in to a surface.
 
     //Movement stuff
     [Header("Movement Stats")]
-    [SerializeField] private int movementSpeed; 
-    [SerializeField] private int selfKnockback; //increases if projectile speed or size increases, should gradually decrease with concecutive shots.
+    [SerializeField] private float movementSpeed; 
+    [SerializeField] private float selfKnockback; //increases if projectile speed or size increases, should gradually decrease with concecutive shots.
     
 
 
     //Mana stuff
     [Header("Mana Stats")]
-    [SerializeField] private int maxMana;
-    [SerializeField] private int matchMaxMana;
-    [SerializeField] private int currentMana;
-    [SerializeField] private int manaRegenerationRate;
+    [SerializeField] private float maxMana;
+    [SerializeField] private float matchMaxMana;
+    [SerializeField] private float currentMana;
+    [SerializeField] private float manaRegenerationRate;
 
     //Camera stuff
     [Header("Camera Stats")]
-    [SerializeField] private int cameraZoom; //increases if scale increases.
-
+    [SerializeField] private float cameraZoom; //increases if scale increases.
+    [SerializeField] private float cameraVisionAngle;
+    
     //summons/creation stuff
     [Header("Summon Stats")]
     [SerializeField] private bool isSummon;
-    [SerializeField] private int summonDuration;
+    [SerializeField] private float summonDuration;
     [SerializeField] private int maxSummons;
-    
+
 
     //Currency stuff
     [Header("Currency Stats")]
-    [SerializeField] private int gold;
+    [SerializeField] private float gold;
 
     [Header("Miscellaneous Stats")]
     [SerializeField] private float scale;
-    [SerializeField] private int mass; // also known as totalKnockbackResistance, baseline of 10 in unity units, here 1. Should reduce movement speed procentualy somehow. increases if scale increases
+    [SerializeField] private float mass; // also known as totalKnockbackResistance, baseline of 10 in unity units, here 1. Should reduce movement speed procentualy somehow. increases if scale increases
 
 
     //public getters/setters for all the stats
@@ -202,72 +203,72 @@ public class Stats : MonoBehaviour
         get => criticalDamageChance;
         set => criticalDamageChance = Mathf.Max(0, value);
     }
-    public int PhysicalDamage
+    public float PhysicalDamage
     {
         get => physicalDamage;
         set => physicalDamage = Mathf.Max(0, value);
     }
-    public int FireDamage
+    public float FireDamage
     {
         get => fireDamage;
         set => fireDamage = Mathf.Max(0, value);
     }
-    public int MagicDamage
+    public float MagicDamage
     {
         get => magicDamage;
         set => magicDamage = Mathf.Max(0, value);
     }
-    public int WaterDamage
+    public float WaterDamage
     {
         get => waterDamage;
         set => waterDamage = Mathf.Max(0, value);
     }
-    public int ElectricityDamage
+    public float ElectricityDamage
     {
         get => electricityDamage;
         set => electricityDamage = Mathf.Max(0, value);
     }
-    public int ErosionDamage
+    public float ErosionDamage
     {
         get => erosionDamage;
         set => erosionDamage = Mathf.Max(0, value);
     }
-    public int TrueDamage
+    public float TrueDamage
     {
         get => trueDamage;
         set => trueDamage = Mathf.Max(0, value);
     }
-    public int PhysicalAmplifier
+    public float PhysicalAmplifier
     {
         get => physicalAmplifier;
         set => physicalAmplifier = value;
     }
-    public int MagicalAmplifier
+    public float MagicalAmplifier
     {
         get => magicalAmplifier;
         set => magicalAmplifier = value;
     }
-    public int FireAmplifier
+    public float FireAmplifier
     {
         get => fireAmplifier;
         set => fireAmplifier = value;
     }
-    public int WaterAmplifier
+    public float WaterAmplifier
     {
         get => waterAmplifier;
         set => waterAmplifier = value;
     }
-    public int ElectricityAmplifier
+    public float ElectricityAmplifier
     {
         get => electricityAmplifier;
         set => electricityAmplifier = value;
     }
-    public int ErosionAmplifier
+    public float ErosionAmplifier
     {
         get => erosionAmplifier;
         set => erosionAmplifier = value;
     }
-    public int TrueDamageAmplifier
+    public float TrueDamageAmplifier
     {
         get => trueDamageAmplifier;
         set => trueDamageAmplifier = value;
@@ -282,22 +283,22 @@ public class Stats : MonoBehaviour
         get => reloadSpeed;
         set => reloadSpeed = Mathf.Max(0, value);
     }
-    public int RandomInaccuracy
+    public float RandomInaccuracy
     {
         get => randomInaccuracy;
         set => randomInaccuracy = Mathf.Max(0, value);
     }
-    public int ProjectileSpeed
+    public float ProjectileSpeed
     {
         get => projectileSpeed;
         set => projectileSpeed = Mathf.Max(0, value);
     }
-    public int MaxProjectileSize
+    public float MaxProjectileSize
     {
         get => maxProjectileSize;
         set => maxProjectileSize = Mathf.Max(0, value);
     }
-    public int CurrentProjectileSize
+    public float CurrentProjectileSize
     {
         get => currentProjectileSize;
         set => currentProjectileSize = Mathf.Max(0, value);
@@ -312,58 +313,58 @@ public class Stats : MonoBehaviour
         get => timeBetweenProjectiles;
         set => timeBetweenProjectiles = Mathf.Max(0.005f, value);
     }
-    public int PierceDepth
+    public float PierceDepth
     {
         get => pierceDepth;
         set => pierceDepth = Mathf.Max(0, value);
     }
-    public int PierceAngle
+    public float PierceAngle
     {
         get => pierceAngle;
         set => pierceAngle = Mathf.Max(0, value);
     }
-    public int MovementSpeed
+    public float MovementSpeed
     {
         get => movementSpeed;
         set => movementSpeed = Mathf.Max(0, value);
     }
-    public int SelfKnockback
+    public float SelfKnockback
     {
         get => selfKnockback;
         set => selfKnockback = Mathf.Max(0, value);
     }
-    public int Mass
+    public float Mass
     {
         get => mass;
         set => mass = Mathf.Max(0, value);
     }
-    public int MaxMana
+    public float MaxMana
     {
         get => maxMana;
         set => maxMana = Mathf.Max(0, value);
     }
-    public int MatchMaxMana
+    public float MatchMaxMana
     {
         get => matchMaxMana;
         set => matchMaxMana = Mathf.Max(0, value);
     }
-    public int CurrentMana
+    public float CurrentMana
     {
         get => currentMana;
         set => currentMana = Mathf.Max(0, value);
     }
-    public int ManaRegenerationRate
+    public float ManaRegenerationRate
     {
         get => manaRegenerationRate;
         set => manaRegenerationRate = Mathf.Max(0, value);
     }
-    public int CameraZoom
+    public float CameraZoom
     {
         get => cameraZoom;
         set => cameraZoom = Mathf.Max(0, value);
     }
     public bool IsSummon => isSummon;
-    public int SummonDuration
+    public float SummonDuration
     {
         get => summonDuration;
         set => summonDuration = Mathf.Max(0, value);
@@ -373,7 +374,7 @@ public class Stats : MonoBehaviour
         get => maxSummons;
         set => maxSummons = Mathf.Max(0, value);
     }
-    public int Gold
+    public float Gold
     {
         get => gold;
         set => gold = value;
