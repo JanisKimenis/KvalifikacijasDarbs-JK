@@ -69,6 +69,7 @@ sysinfo.txt
 *.unitypackage.meta
 *.app
 .vscode/
+.VSCodeCounter/
 
 # Crashlytics generated file
 crashlytics-build.properties
