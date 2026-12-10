@@ -69,7 +69,8 @@ public class Stats : MonoBehaviour
     [SerializeField] private int projectileCount;
     [SerializeField] private float timeBetweenProjectiles;
     [SerializeField] private float pierceDepth; //Unity measurement units x 16 or smth (and to get true pierce depth in unity, divide by 16)
-    [SerializeField] private float pierceAngle; //degrees that the projectile will pierce in to a surface.
+    [SerializeField] private float pierceGripResistanceAngle; //degrees that the projectile will Ricochet.
+    [SerializeField] private float pierceGripAngle; //flat ignored ricochet angle, if the projectile hits a surface at this angle or less, it will ricochet instead of pierce. degrees
 
     //Movement stuff
     [Header("Movement Stats")]
@@ -318,10 +319,15 @@ public class Stats : MonoBehaviour
         get => pierceDepth;
         set => pierceDepth = Mathf.Max(0, value);
     }
-    public float PierceAngle
+    public float PierceGripResistanceAngle
     {
-        get => pierceAngle;
-        set => pierceAngle = Mathf.Max(0, value);
+        get => pierceGripResistanceAngle;
+        set => pierceGripResistanceAngle = Mathf.Max(0, value);
+    }
+    public float PierceGripAngle
+    {
+        get => pierceGripAngle;
+        set => pierceGripAngle = Mathf.Max(0, value);
     }
     public float MovementSpeed
     {

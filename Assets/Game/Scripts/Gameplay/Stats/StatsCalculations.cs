@@ -5,7 +5,6 @@ using UnityEngine;
 public class StatsCalculations : MonoBehaviour
 {
     public const int PiecesPerUnit = 16;            // pierce depth is measured in 1/16 Unity units
-    private const float PierceAngleLossDegrees = 30f; // withstand angle removed at 100% pierce resistance
 
     [SerializeField] private Stats stats;
     public Stats Stats => stats;
@@ -16,10 +15,10 @@ public class StatsCalculations : MonoBehaviour
             stats = GetComponent<Stats>();
     }
 
-    //Shooting stuff
+    // ---- Shooting ----
     public float ShotsPerSecond => stats.AttackSpeed / 4f;
 
-    //resistance stuff
+    // ---- Damage reduction in % (diminishing returns, never reaches 100) ----
     public float PhysicalReductionPct => ReductionPct(stats.PhysicalResistance);
     public float FireReductionPct => ReductionPct(stats.FireResistance);
     public float MagicReductionPct => ReductionPct(stats.MagicResistance);
@@ -27,24 +26,37 @@ public class StatsCalculations : MonoBehaviour
     public float ElectricityReductionPct => ReductionPct(stats.ElectricityResistance);
     public float ErosionReductionPct => ReductionPct(stats.ErosionResistance);
 
-    //piercing things
-    public float PierceAngleLimit => Mathf.Clamp(stats.PierceAngle, 1f, 89f);
+    // ---- Piercing: shooter side ----
+    public float PierceGripAngle => stats.PierceGripAngle; // flat degrees of the allowed angle that speed can't take away
     public float GetPenetration(float speedScale = 1f) => stats.PierceDepth * Mathf.Max(0f, speedScale); // pieces
 
-    public float PierceAngleLoss => Mathf.Clamp01(stats.PierceResistance / 100f) * PierceAngleLossDegrees;
+    // ---- Piercing: target side ----
+    public float PierceGripResistanceAngle => stats.PierceGripResistanceAngle; // angle this object lets projectiles bite in up to, before they ricochet
     public float PierceResistancePieces =>
         Mathf.Max(0.05f, stats.PierceResistance / 100f) * (stats.Scale > 0f ? stats.Scale : 1f) * PiecesPerUnit;
 
-    //formulas
+    // ---- Pure formulas ----
     public static float ReductionPct(float resistance)
     {
         resistance = Mathf.Max(0f, resistance);
         return resistance / (100f + resistance) * 100f;
     }
 
-        public static float PenetrationPct(float penetration, float resistance) =>
+    // Largest impact angle that does NOT ricochet.
+    // total = target's gripResistanceAngle. The first `gripAngle` degrees (shooter's flat grip) ignore speed; the rest scales with speedScale (0-1).
+    // Small total -> no speed penalty at all. Big total -> full angle at full speed, only `gripAngle` at ~0 speed.
+    public static float AllowedAngle(float gripResistanceAngle, float gripAngle, float speedScale)
+    {
+        float total = Mathf.Max(0f, gripResistanceAngle);
+        float safe = Mathf.Min(total, gripAngle);
+        return safe + (total - safe) * Mathf.Clamp01(speedScale);
+    }
+
+    // 0 = stopped, approaches 1 as penetration far exceeds resistance
+    public static float PenetrationPct(float penetration, float resistance) =>
         penetration > 0f && penetration > resistance ? (penetration - resistance) / penetration : 0f;
 
+    // leftover force that goes through, same units as penetration
     public static float PassThroughForce(float penetration, float resistance) =>
         Mathf.Max(0f, penetration - resistance);
 }

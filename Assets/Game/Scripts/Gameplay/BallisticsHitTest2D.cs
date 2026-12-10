@@ -218,12 +218,15 @@ public class BallisticsHitTest2D : MonoBehaviour
 
         var result = new BallisticsSystem2D.HitResult2D { target = target, timeIntoStepSeconds = timeIntoStep };
 
+        float speedScale = referenceSpeed > 0f ? velocitySpeed / referenceSpeed : 1f;
+
         // 1) Ricochet
-        result.ricochet = BallisticsSystem2D.EvaluateRicochet(incoming, worldNormal, shooter, target);
+        result.ricochet = BallisticsSystem2D.EvaluateRicochet(incoming, worldNormal, shooter, target, speedScale);
+        string angleInfo = AngleInfo(result.ricochet);
         if (result.ricochet.didRicochet)
         {
             if (velocitySpeed > 0f) SetVelocity(result.ricochet.deflectedDirection * velocitySpeed);
-            Debug.Log($"[Ricochet] {target.name} (impact {result.ricochet.impactAngleDegrees:0.#}° > max {result.ricochet.maxAngleDegrees:0.#}°, dir: {result.ricochet.deflectedDirection})");
+            Debug.Log($"[Ricochet] {target.name} | {angleInfo} | dir: {result.ricochet.deflectedDirection}");
             HitResolved?.Invoke(result);
             return result;
         }
@@ -232,7 +235,7 @@ public class BallisticsHitTest2D : MonoBehaviour
         if (!marksByTarget.TryGetValue(id, out var marks))
             marksByTarget[id] = marks = new List<BallisticsSystem2D.PierceMark2D>();
 
-        float penetration = shooter.GetPenetration(referenceSpeed > 0f ? velocitySpeed / referenceSpeed : 1f);
+        float penetration = shooter.GetPenetration(speedScale);
         float resistance = target.PierceResistancePieces;
         Transform tr = target.transform;
 
@@ -242,7 +245,7 @@ public class BallisticsHitTest2D : MonoBehaviour
 
         if (!result.pierce.didPierce)
         {
-            Debug.Log($"[No Pierce] {target.name} (penetration {penetration:0.##} <= resistance {resistance:0.##})");
+            Debug.Log($"[No Pierce] {target.name} (penetration {penetration:0.##} <= resistance {resistance:0.##}) | {angleInfo}");
             HitResolved?.Invoke(result);
             return result;
         }
@@ -250,7 +253,7 @@ public class BallisticsHitTest2D : MonoBehaviour
         Debug.Log(
             $"[Pierce] {(result.pierce.isNewMark ? "New Mark" : "Deepened Mark")} #{result.pierce.activeMark.markId} on {target.name}: " +
             $"depth {result.pierce.pierceDepthPieces:0.##} pieces ({result.pierce.pierceDepthPieces / StatsCalculations.PiecesPerUnit:0.###} u, " +
-            $"hits: {result.pierce.activeMark.hitCount}), passes {StatsCalculations.PenetrationPct(penetration, resistance):P0} of force");
+            $"hits: {result.pierce.activeMark.hitCount}), passes {StatsCalculations.PenetrationPct(penetration, resistance):P0} of force | {angleInfo}");
 
         // 3) Pierce-through
         if (allowPhaseThrough && velocitySpeed > 0f)
@@ -264,6 +267,10 @@ public class BallisticsHitTest2D : MonoBehaviour
         HitResolved?.Invoke(result);
         return result;
     }
+
+    private static string AngleInfo(BallisticsSystem2D.RicochetResult2D r) =>
+        $"angle {r.impactAngleDegrees:0.#}° vs max {r.maxAngleDegrees:0.#}° " +
+        $"(target PierceGripResistanceAngle {r.gripResistanceDegrees:0.#}°, shooter PierceGripAngle {r.gripDegrees:0.#}°, at {r.speedScale:P0} speed)";
 
     // Lets the projectile continue through the target at the reduced exit speed.
     private void PhaseThrough(StatsCalculations target, Vector2 entry, Vector2 dir, BallisticsSystem2D.PierceThroughResult2D through)

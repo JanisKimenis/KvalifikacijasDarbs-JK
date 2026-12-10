@@ -17,7 +17,10 @@ public static class BallisticsSystem2D
     {
         public bool didRicochet;
         public float impactAngleDegrees;
-        public float maxAngleDegrees;
+        public float maxAngleDegrees;      // what the target's protection allows at this speed
+        public float gripResistanceDegrees; // target's PierceGripResistanceAngle (total angle it lets shots bite in at)
+        public float gripDegrees;           // shooter's PierceGripAngle (flat part of that angle that ignores speed)
+        public float speedScale;           // 0-1, how much of the reference speed the shot has
         public Vector2 deflectedDirection;
     }
 
@@ -48,14 +51,18 @@ public static class BallisticsSystem2D
         public PierceThroughResult2D pierceThrough;
     }
 
-    // Deterministic: bounces when the impact angle (0 = head-on, 90 = grazing) exceeds what the target withstands.
+    // Deterministic: the target's PierceGripResistanceAngle is the angle protection. Inside the allowed angle the shot never ricochets.
+    // Low speed shrinks the allowed angle, but only the part above the shooter's PierceGripAngle
+    // (see StatsCalculations.AllowedAngle).
     public static RicochetResult2D EvaluateRicochet(
-        Vector2 incomingDirection, Vector2 surfaceNormal, StatsCalculations shooter, StatsCalculations target)
+        Vector2 incomingDirection, Vector2 surfaceNormal, StatsCalculations shooter, StatsCalculations target,
+        float speedScale = 1f)
     {
         Vector2 dir = incomingDirection.normalized;
         Vector2 normal = surfaceNormal.normalized;
         float impact = Vector2.Angle(-dir, normal);
-        float max = Mathf.Max(0f, shooter.PierceAngleLimit - target.PierceAngleLoss);
+        float speed = Mathf.Clamp01(speedScale);
+        float max = StatsCalculations.AllowedAngle(target.PierceGripResistanceAngle, shooter.PierceGripAngle, speed);
         bool bounced = impact > max;
 
         return new RicochetResult2D
@@ -63,6 +70,9 @@ public static class BallisticsSystem2D
             didRicochet = bounced,
             impactAngleDegrees = impact,
             maxAngleDegrees = max,
+            gripResistanceDegrees = target.PierceGripResistanceAngle,
+            gripDegrees = shooter.PierceGripAngle,
+            speedScale = speed,
             deflectedDirection = bounced ? Vector2.Reflect(dir, normal).normalized : dir
         };
     }

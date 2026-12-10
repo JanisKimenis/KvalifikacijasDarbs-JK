@@ -189,7 +189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.21645111
+      value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalPosition.y
@@ -201,7 +201,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.8191521
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalRotation.x
@@ -213,7 +213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.5735764
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -225,7 +225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8824769643070103788, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 70
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -309,12 +309,12 @@ MonoBehaviour:
   reloadSpeed: 0
   randomInaccuracy: 0
   projectileSpeed: 0
-  maxProjectileSize: 0
-  currentProjectileSize: 0
+  maxProjectileSize: 1
+  currentProjectileSize: 1
   projectileCount: 0
   timeBetweenProjectiles: 0
   pierceDepth: 1
-  pierceAngle: 15
+  pierceAngle: 30
   movementSpeed: 0
   selfKnockback: 0
   maxMana: 0
@@ -795,7 +795,7 @@ Transform:
   m_GameObject: {fileID: 945995522}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.20477557, y: 0.070268035, z: 0}
+  m_LocalPosition: {x: -2, y: 0.5353482, z: 0}
   m_LocalScale: {x: 0.1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -852,7 +852,7 @@ MonoBehaviour:
   raySegmentLength: 1
   rayCastRadius: 0.05
   rb: {fileID: 945995527}
-  velocitySpeed: 9000
+  velocitySpeed: 12
   launchDirection: {x: 0, y: 1}
   useTransformRightAsDirection: 0
   launchOnStart: 1
@@ -1112,7 +1112,7 @@ Transform:
   m_GameObject: {fileID: 1487556074}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1974935, y: 0.26332414, z: -10}
+  m_LocalPosition: {x: 0.61902773, y: 0.7284043, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1204,8 +1204,8 @@ MonoBehaviour:
   reloadSpeed: 0
   randomInaccuracy: 0
   projectileSpeed: 0
-  maxProjectileSize: 0
-  currentProjectileSize: 0
+  maxProjectileSize: 1
+  currentProjectileSize: 1
   projectileCount: 0
   timeBetweenProjectiles: 0
   pierceDepth: 50
