@@ -18,22 +18,38 @@ public class StatsCalculations : MonoBehaviour
     // ---- Shooting ----
     public float ShotsPerSecond => stats.AttackSpeed / 4f;
 
-    // ---- Damage reduction in % (diminishing returns, never reaches 100) ----
-    public float PhysicalReductionPct => ReductionPct(stats.PhysicalResistance);
-    public float FireReductionPct => ReductionPct(stats.FireResistance);
-    public float MagicReductionPct => ReductionPct(stats.MagicResistance);
-    public float WaterReductionPct => ReductionPct(stats.WaterResistance);
-    public float ElectricityReductionPct => ReductionPct(stats.ElectricityResistance);
-    public float ErosionReductionPct => ReductionPct(stats.ErosionResistance);
+    // ---- Damage reduction in % (diminishing returns, never reaches 100 unless immune) ----
+    public float PhysicalReductionPct => stats.HasPhysicalImmunity ? 100f : ReductionPct(stats.PhysicalResistance);
+    public float FireReductionPct => stats.HasFireImmunity ? 100f : ReductionPct(stats.FireResistance);
+    public float MagicReductionPct => stats.HasMagicImmunity ? 100f : ReductionPct(stats.MagicResistance);
+    public float WaterReductionPct => stats.HasWaterImmunity ? 100f : ReductionPct(stats.WaterResistance);
+    public float ElectricityReductionPct => stats.HasElectricityImmunity ? 100f : ReductionPct(stats.ElectricityResistance);
+    public float ErosionReductionPct => stats.HasErosionImmunity ? 100f : ReductionPct(stats.ErosionResistance);
 
     // ---- Piercing: shooter side ----
     public float PierceGripAngle => stats.PierceGripAngle; // flat degrees of the allowed angle that speed can't take away
     public float GetPenetration(float speedScale = 1f) => stats.PierceDepth * Mathf.Max(0f, speedScale); // pieces
 
     // ---- Piercing: target side ----
-    public float PierceGripResistanceAngle => stats.PierceGripResistanceAngle; // angle this object lets projectiles bite in up to, before they ricochet
+    public float PierceGripResistanceAngle => stats.PierceGripResistanceAngle; // degrees from grazing (90) that ricochet: resist 5 -> shots up to 85 deg bite in, only the last 5 deg ricochet
     public float PierceResistancePieces =>
         Mathf.Max(0.05f, stats.PierceResistance / 100f) * (stats.Scale > 0f ? stats.Scale : 1f) * PiecesPerUnit;
+
+    // ---- Damage bonus in % from amplifiers (25 = +25%) ----
+    public float PhysicalAmplifierPct => Mathf.Max(-100f, stats.PhysicalAmplifier);
+    public float FireAmplifierPct => Mathf.Max(-100f, stats.FireAmplifier);
+    public float MagicAmplifierPct => Mathf.Max(-100f, stats.MagicalAmplifier);
+    public float WaterAmplifierPct => Mathf.Max(-100f, stats.WaterAmplifier);
+    public float ElectricityAmplifierPct => Mathf.Max(-100f, stats.ElectricityAmplifier);
+    public float ErosionAmplifierPct => Mathf.Max(-100f, stats.ErosionAmplifier);
+    public float TrueAmplifierPct => Mathf.Max(-100f, stats.TrueDamageAmplifier);
+
+    // ---- Critical (stored as percents) ----
+    public float CritChance => Mathf.Clamp01(stats.CriticalDamageChance / 100f);          // 0-1
+    public float CritMultiplier => Mathf.Max(1f, stats.CriticalDamageMultiplier / 100f);   // 150 -> x1.5
+
+    // ---- Shooting ----
+    public float SecondsBetweenShots => ShotsPerSecond > 0f ? 1f / ShotsPerSecond : float.PositiveInfinity;
 
     // ---- Pure formulas ----
     public static float ReductionPct(float resistance)
@@ -42,12 +58,17 @@ public class StatsCalculations : MonoBehaviour
         return resistance / (100f + resistance) * 100f;
     }
 
+    // Applies a percent change to a value: ApplyPct(100, 25) = 125, ApplyPct(100, -40) = 60. Never below 0.
+    // Damage dealt:  ApplyPct(dmg, shooterCalc.FireAmplifierPct)
+    // Damage taken:  ApplyPct(dmg, -targetCalc.FireReductionPct)
+    public static float ApplyPct(float value, float pct) => Mathf.Max(0f, value * (1f + pct / 100f));
+
     // Largest impact angle that does NOT ricochet.
-    // total = target's gripResistanceAngle. The first `gripAngle` degrees (shooter's flat grip) ignore speed; the rest scales with speedScale (0-1).
-    // Small total -> no speed penalty at all. Big total -> full angle at full speed, only `gripAngle` at ~0 speed.
+    // total = 90 - target's gripResistanceAngle (resist 5 -> 85 allowed). The first `gripAngle` degrees (shooter's flat grip) ignore speed;
+    // the rest scales with speedScale (0-1). Small total -> no speed penalty at all. Big total -> full angle at full speed, only `gripAngle` at ~0 speed.
     public static float AllowedAngle(float gripResistanceAngle, float gripAngle, float speedScale)
     {
-        float total = Mathf.Max(0f, gripResistanceAngle);
+        float total = Mathf.Clamp(90f - gripResistanceAngle, 0f, 90f);
         float safe = Mathf.Min(total, gripAngle);
         return safe + (total - safe) * Mathf.Clamp01(speedScale);
     }

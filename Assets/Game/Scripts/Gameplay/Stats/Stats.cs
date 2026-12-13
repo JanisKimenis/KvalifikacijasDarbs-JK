@@ -60,6 +60,9 @@ public class Stats : MonoBehaviour
     [SerializeField] private float attackSpeed; //shots per second x 4
     [SerializeField] private float reloadSpeed; //seconds 
     [SerializeField] private float randomInaccuracy; //degrees
+    [SerializeField] private bool hasTurretRotation;
+    [SerializeField] private float turretRotationSpeed;
+
 
     //Projectile stuff
     [Header("Projectile Stats")]
@@ -76,8 +79,8 @@ public class Stats : MonoBehaviour
     [Header("Movement Stats")]
     [SerializeField] private float movementSpeed; 
     [SerializeField] private float selfKnockback; //increases if projectile speed or size increases, should gradually decrease with concecutive shots.
-    
-
+    [SerializeField] private bool hasBaseRotation; //base meant as hulls for tanks
+    [SerializeField] private float baseRotationSpeed;
 
     //Mana stuff
     [Header("Mana Stats")]
@@ -98,14 +101,22 @@ public class Stats : MonoBehaviour
     [SerializeField] private int maxSummons;
 
 
-    //Currency stuff
-    [Header("Currency Stats")]
-    [SerializeField] private float gold;
-
+    //Progression stuff
+    
     [Header("Miscellaneous Stats")]
     [SerializeField] private float scale;
     [SerializeField] private float mass; // also known as totalKnockbackResistance, baseline of 10 in unity units, here 1. Should reduce movement speed procentualy somehow. increases if scale increases
 
+    [Header("Progression Stats")]
+    [SerializeField] private float gold;
+    [SerializeField] private int level;
+    [SerializeField] private float experience;
+
+    //all of these come at small values
+    [SerializeField] private int offenseLevelStat;//a small multiplier for highest damage type the player deals
+    [SerializeField] private int defenseLevelStat;//a bit of everything from resistance + health stuff
+    [SerializeField] private int supportLevelStat; //items that help/summons also helps with movement speed/ increases vision range
+    [SerializeField] private int utilityLevelStat; //scales a bit of everything with cooldowns and other items, also helps with max resource
 
     //public getters/setters for all the stats
     public int MaxHitpoints
@@ -289,6 +300,16 @@ public class Stats : MonoBehaviour
         get => randomInaccuracy;
         set => randomInaccuracy = Mathf.Max(0, value);
     }
+    public bool HasTurretRotation
+    {
+        get => hasTurretRotation;
+        set => hasTurretRotation = value;
+    }
+    public float TurretRotationSpeed
+    {
+        get => turretRotationSpeed;
+        set => turretRotationSpeed = value;
+    }
     public float ProjectileSpeed
     {
         get => projectileSpeed;
@@ -338,6 +359,16 @@ public class Stats : MonoBehaviour
     {
         get => selfKnockback;
         set => selfKnockback = Mathf.Max(0, value);
+    }
+    public bool HasBaseRotation
+    {
+        get => hasBaseRotation;
+        set => hasBaseRotation = value;
+    }
+    public float BaseRotationSpeed
+    {
+        get => baseRotationSpeed;
+        set => baseRotationSpeed = value;
     }
     public float Mass
     {
@@ -389,5 +420,35 @@ public class Stats : MonoBehaviour
     {
         get => scale;
         set => scale = Mathf.Max(0.005f, value);
+    }
+    public int Level
+    {
+        get => level;
+        set => level = value;
+    }
+    public float Experience
+    {
+        get => experience;
+        set => experience = Mathf.Max(0, value);
+    }
+    public int OffenseLevelStat
+    {
+        get => offenseLevelStat;
+        set => offenseLevelStat = value;
+    }
+    public int DefenseLevelStat
+    {
+        get => defenseLevelStat;
+        set => defenseLevelStat = value;
+    }
+    public int SupportLevelStat
+    {
+        get => supportLevelStat;
+        set => supportLevelStat = value;
+    }
+    public int UtilityLevelStat
+    {
+        get => utilityLevelStat;
+        set => utilityLevelStat = value;
     }
 }

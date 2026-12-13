@@ -314,7 +314,8 @@ MonoBehaviour:
   projectileCount: 0
   timeBetweenProjectiles: 0
   pierceDepth: 1
-  pierceAngle: 30
+  pierceGripResistanceAngle: 30
+  pierceGripAngle: 0
   movementSpeed: 0
   selfKnockback: 0
   maxMana: 0
@@ -326,9 +327,15 @@ MonoBehaviour:
   isSummon: 0
   summonDuration: 0
   maxSummons: 0
-  gold: 0
   scale: 1
   mass: 1
+  gold: 0
+  level: 0
+  experience: 0
+  offenseLevelStat: 0
+  defenseLevelStat: 0
+  supportLevelStat: 0
+  utilityLevelStat: 0
 --- !u!1 &242534518 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 435644961363920178, guid: 1d7c0987a83e6af4c85778df78c533df, type: 3}
@@ -841,7 +848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallisticsHitTest2D
   shooter: {fileID: 2051680313}
-  referenceSpeed: 50
+  referenceSpeed: 12
   mergeRadiusLocal: 0.15
   maxNormalAngleDegrees: 35
   minPiercePieces: 1
@@ -1208,8 +1215,9 @@ MonoBehaviour:
   currentProjectileSize: 1
   projectileCount: 0
   timeBetweenProjectiles: 0
-  pierceDepth: 50
-  pierceAngle: 0
+  pierceDepth: 0
+  pierceGripResistanceAngle: 0
+  pierceGripAngle: 0
   movementSpeed: 0
   selfKnockback: 0
   maxMana: 0
@@ -1221,9 +1229,15 @@ MonoBehaviour:
   isSummon: 0
   summonDuration: 0
   maxSummons: 0
-  gold: 0
   scale: 1
   mass: 0
+  gold: 0
+  level: 0
+  experience: 0
+  offenseLevelStat: 0
+  defenseLevelStat: 0
+  supportLevelStat: 0
+  utilityLevelStat: 0
 --- !u!114 &2051680311
 MonoBehaviour:
   m_ObjectHideFlags: 0

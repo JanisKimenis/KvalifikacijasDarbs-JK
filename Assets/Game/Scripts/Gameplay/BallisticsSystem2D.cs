@@ -18,7 +18,7 @@ public static class BallisticsSystem2D
         public bool didRicochet;
         public float impactAngleDegrees;
         public float maxAngleDegrees;      // what the target's protection allows at this speed
-        public float gripResistanceDegrees; // target's PierceGripResistanceAngle (total angle it lets shots bite in at)
+        public float gripResistanceDegrees; // target's PierceGripResistanceAngle (degrees from grazing that ricochet; allowed = 90 - this)
         public float gripDegrees;           // shooter's PierceGripAngle (flat part of that angle that ignores speed)
         public float speedScale;           // 0-1, how much of the reference speed the shot has
         public Vector2 deflectedDirection;
@@ -51,7 +51,7 @@ public static class BallisticsSystem2D
         public PierceThroughResult2D pierceThrough;
     }
 
-    // Deterministic: the target's PierceGripResistanceAngle is the angle protection. Inside the allowed angle the shot never ricochets.
+    // Deterministic: allowed angle = 90 - the target's PierceGripResistanceAngle. Inside the allowed angle the shot never ricochets.
     // Low speed shrinks the allowed angle, but only the part above the shooter's PierceGripAngle
     // (see StatsCalculations.AllowedAngle).
     public static RicochetResult2D EvaluateRicochet(
