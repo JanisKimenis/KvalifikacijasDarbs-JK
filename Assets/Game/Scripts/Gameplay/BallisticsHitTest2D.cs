@@ -216,7 +216,12 @@ public class BallisticsHitTest2D : MonoBehaviour
             lastHitTime[id] = Time.time;
         }
 
-        var result = new BallisticsSystem2D.HitResult2D { target = target, timeIntoStepSeconds = timeIntoStep };
+        var result = new BallisticsSystem2D.HitResult2D
+        {
+            target = target,
+            timeIntoStepSeconds = timeIntoStep,
+            zoneDamageMult = DamageZone.For(hitCollider)
+        };
 
         float speedScale = referenceSpeed > 0f ? velocitySpeed / referenceSpeed : 1f;
 

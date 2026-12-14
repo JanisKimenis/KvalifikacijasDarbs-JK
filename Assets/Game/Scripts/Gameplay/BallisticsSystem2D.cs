@@ -46,6 +46,7 @@ public static class BallisticsSystem2D
     {
         public StatsCalculations target;
         public float timeIntoStepSeconds; // when inside the physics step the hit happened (ray mode)
+        public float zoneDamageMult;      // DamageZone of the part that was hit (shield 0.5, core 2...), 1 if none
         public RicochetResult2D ricochet;
         public PierceResult2D pierce;
         public PierceThroughResult2D pierceThrough;

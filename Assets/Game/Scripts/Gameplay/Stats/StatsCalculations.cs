@@ -21,8 +21,8 @@ public class StatsCalculations : MonoBehaviour
 
     private float SafeScale => stats.Scale > 0f ? stats.Scale : 1f;
 
-    // Mass grows with scale (2D: area ~ scale^2)
-    public float EffectiveMass => Mathf.Max(0.01f, stats.Mass) * SafeScale * SafeScale;
+    // Mass grows with scale (2D: area ~ scale^2). An unset (0) Mass counts as the baseline 1, like Scale.
+    public float EffectiveMass => Mathf.Max(0.01f, stats.Mass > 0f ? stats.Mass : 1f) * SafeScale * SafeScale;
 
     // % of knockback ignored: mass 1 = 0%, mass 2 = 50%, mass 3 = 67%... never reaches 100 (apply with ApplyPct(knockback, -pct))
     public float KnockbackResistancePct => ReductionPct(Mathf.Max(0f, EffectiveMass - 1f) * 100f);
@@ -35,6 +35,9 @@ public class StatsCalculations : MonoBehaviour
     private const float RotationPenaltyShare = 0.5f;
     public float BaseRotationSpeedMult => 1f - (1f - MassSpeedMult) * RotationPenaltyShare;
     public float EffectiveBaseRotationSpeed => stats.HasBaseRotation ? stats.BaseRotationSpeed * BaseRotationSpeedMult : 0f;
+
+    // Turret / aiming rotation (degrees per second). Not slowed by mass. 0 if the bot has no turret rotation.
+    public float EffectiveTurretRotationSpeed => stats.HasTurretRotation ? stats.TurretRotationSpeed : 0f;
 
     // Recoil from firing: heavier bots get pushed less (same % as knockback resistance).
     public float EffectiveSelfKnockback => ApplyPct(stats.SelfKnockback, -KnockbackResistancePct);
